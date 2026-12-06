@@ -1,0 +1,10 @@
+# Short mechanics benchmark only; not a scientific reproduction.
+system: BC400/c1
+image: lemon-balm-corrosion-reproducibility:latest
+output_root: results/benchmark
+steps: 5000
+threads: 4
+gpu: true
+pin: true
+pme: cpu
+# Container sees repository at /work/repo. Keep a unique output directory.

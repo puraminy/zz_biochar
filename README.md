@@ -38,3 +38,7 @@ If you use our models **please cite** our work:
 
 
 If you would like **to build your own biochar model** -- please follow our [Biochar Tutorials](https://github.com/Erastova-group/Biochar_Tutorials)
+
+## Benchmark preparation
+
+See [the research roadmap and source audit](docs/RESEARCH_ROADMAP.md). A bounded Docker benchmark configuration is provided at `configs/benchmark.example.yaml`; run with `python3 tools/benchmark.py configs/benchmark.example.yaml`. This helper does not establish scientific reproduction. Benchmark outputs are ignored by Git. Source-level checks: `python3 -m unittest discover -s tests`.
