@@ -32,3 +32,7 @@ Estimate from the actual TPR atom count and output cadence before production. Un
 ## Benchmark operation and continuation
 
 Use `python3 tools/benchmark.py configs/benchmark.example.yaml` only for an explicitly bounded benchmark. Each invocation gets a unique directory, captures a manifest and attempts MLflow registration. Docker mounts source read-only and output separately. On interruption, the manifest status is `interrupted`; preserve checkpoint and output files. To resume, copy or continue within that run directory and invoke GROMACS with the matching TPR and `-cpi run.cpt -append`, after verifying checkpoint/TPR compatibility and available disk space. Do not restart from coordinates when exact continuation is intended. The runner is a benchmark helper, not a production campaign manager; inspect command/effective log and MLflow metadata before extending it.
+
+## Automated inventory
+
+The container-side extractor writes structured source values and derived values to `results/inventory.csv` and `results/inventory.json`. Fields marked `*_source` are read from source files; `*_calculated` values are arithmetic from those fields. Missing metadata remains null/unresolved. Exact extraction command: `tools/run-container.sh inventory`.

@@ -42,3 +42,12 @@ If you would like **to build your own biochar model** -- please follow our [Bioc
 ## Benchmark preparation
 
 See [the research roadmap and source audit](docs/RESEARCH_ROADMAP.md). A bounded Docker benchmark configuration is provided at `configs/benchmark.example.yaml`; run with `python3 tools/benchmark.py configs/benchmark.example.yaml`. This helper does not establish scientific reproduction. Benchmark outputs are ignored by Git. Source-level checks: `python3 -m unittest discover -s tests`.
+
+The lightweight host launcher runs the existing image as the current host UID/GID, mounts repository inputs read-only and `results/` separately as writable, and joins the existing MLflow network. Exact manual commands:
+
+```bash
+tools/run-container.sh inventory
+tools/run-container.sh benchmark configs/bc400-c1-gpu-4threads.yaml
+tools/run-container.sh benchmark configs/bc400-c1-gpu-6threads.yaml
+tools/run-container.sh benchmark configs/bc400-c1-gpu-8threads.yaml
+```

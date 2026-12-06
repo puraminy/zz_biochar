@@ -1,0 +1,6 @@
+system: BC400/c1
+steps: 5000
+threads: 4
+gpu: true
+pin: true
+pme: cpu
